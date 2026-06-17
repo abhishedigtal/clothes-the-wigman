@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE WIGMAN APPARELS STORE | Login</title>
+<link rel="icon" type="image/png" href="images/logo1-removebg-preview.png">
+<!-- FONT AWESOME CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#fbf7e9;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* MAIN CONTAINER */
+.container{
+    width:90%;
+    max-width:1000px;
+    background:#fff;
+    border-radius:20px;
+    display:flex;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    position:relative;
+}
+
+/* CLOSE BUTTON */
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:22px;
+    color:#ff6f9f;
+    cursor:pointer;
+    transition:0.3s;
+}
+.close-btn:hover{
+    color:#000;
+}
+
+/* LEFT IMAGE */
+.left{
+    width:50%;
+    background:linear-gradient(135deg,#e91e63,#ff6f9f);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.left img{
+    max-width:450px;
+    height:auto;
+    border-radius:10px;
+}
+
+/* RIGHT FORM */
+.right{
+    width:50%;
+    padding:50px 40px;
+}
+
+.right h1{
+    color:#e91e63;
+    margin-bottom:10px;
+}
+
+.right p{
+    color:#666;
+    margin-bottom:30px;
+}
+
+/* INPUT */
+.input-group{
+    margin-bottom:20px;
+    position:relative;
+}
+
+.input-group i{
+    position:absolute;
+    top:50%;
+    left:15px;
+    transform:translateY(-50%);
+    color:#e91e63;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px 14px 14px 45px;
+    border-radius:30px;
+    border:1px solid #ccc;
+    outline:none;
+    font-size:15px;
+}
+
+.input-group input:focus{
+    border-color:#7a003c;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    background:#e91e63;
+    border:none;
+    border-radius:30px;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#5e002f;
+}
+
+/* REGISTER */
+.register{
+    margin-top:20px;
+    text-align:center;
+}
+
+.register a{
+    color:#7a003c;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* SOCIAL */
+.social{
+    margin-top:25px;
+    text-align:center;
+}
+
+.social span{
+    display:block;
+    margin-bottom:10px;
+    color:#555;
+}
+
+.icons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+.icons a{
+    width:42px;
+    height:42px;
+    background:#e91e63;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.icons a:hover{
+    background:#5e002f;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .container{
+        flex-direction:column;
+    }
+    .left,.right{
+        width:100%;
+    }
+    .right{
+        padding:35px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <!-- CLOSE ICON -->
+    <div class="close-btn" onclick="closePage()">
+        <i class="fa-solid fa-xmark"></i>
+    </div>
+
+    <!-- LEFT IMAGE -->
+    <div class="left">
+        <img src="images/logo1.png" alt="The Wigman Apparels Logo">
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="right">
+        <h1>Hello Again!</h1>
+        <p>Welcome back! You’ve been missed 😊</p>
+
+        <div class="input-group">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="username" placeholder="Enter Username">
+        </div>
+
+        <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" placeholder="Enter Password">
+        </div>
+
+        <a href="userdashboard.html" style="text-decoration: none;">
+        <button onclick="login()">Login</button>
+        </a>
+
+
+        <div class="register">
+            Don't have an account? <a href="register.html">Register here</a>
+        </div>
+
+        <div class="social">
+            <span>Or continue with</span>
+            <div class="icons">
+                <a href="#"><i class="fa-brands fa-google"></i></a>
+                <a href="#"><i class="fa-brands fa-apple"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function login(){
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user === "" || pass === ""){
+        alert("Please fill all fields");
+    }else{
+        alert("Login Successful (Demo)");
+    }
+}
+
+function closePage(){
+    window.history.back(); // ya window.close();
+}
+</script>
+
+</body>
+</html>

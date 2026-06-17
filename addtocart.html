@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE WIGMAN APPARELS STORE | Add-to-Cart</title>
+<link rel="icon" type="image/png" href="images/logo1-removebg-preview.png">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+<style>
+/* ================= CHECKOUT PAGE ================= */
+.checkout-wrapper{
+  background:linear-gradient(135deg,#fff0f6,#ffe4ef);
+  padding:60px 20px;
+}
+
+.checkout-title{
+  text-align:center;
+  font-size:36px;
+  margin-bottom:40px;
+  color:#222;
+}
+.continue-link{
+  text-decoration:none;
+}
+
+.checkout-title i{
+  color:#e91e63;
+  margin-right:10px;
+}
+
+.checkout-container{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:30px;
+}
+
+/* ================= CART ITEMS ================= */
+.cart-box{
+  background:#fff;
+  border-radius:18px;
+  padding:30px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.1);
+  animation:fadeUp .6s ease;
+}
+
+.cart-item{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:20px 0;
+  border-bottom:1px solid #eee;
+}
+
+.cart-item:last-child{
+  border-bottom:none;
+}
+
+.cart-item img{
+  width:90px;
+  height:90px;
+  border-radius:14px;
+  object-fit:cover;
+}
+
+.cart-details{
+  flex:1;
+}
+
+.cart-details h4{
+  font-size:18px;
+  margin-bottom:6px;
+}
+
+.cart-details p{
+  font-size:14px;
+  color:#777;
+}
+
+.qty-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#f7f7f7;
+  border-radius:30px;
+  padding:6px 12px;
+}
+
+.qty-box button{
+  border:none;
+  background:none;
+  font-size:18px;
+  cursor:pointer;
+  color:#e91e63;
+}
+
+.price{
+  font-weight:600;
+  margin-left:15px;
+}
+
+.remove{
+  color:#ff3d3d;
+  cursor:pointer;
+  margin-left:15px;
+}
+
+/* ================= SUMMARY ================= */
+.summary-box{
+  background:#fff;
+  border-radius:18px;
+  padding:30px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.1);
+  animation:fadeUp .8s ease;
+}
+
+.summary-box h3{
+  margin-bottom:20px;
+  font-size:22px;
+}
+
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:14px;
+  font-size:16px;
+}
+
+.summary-row.total{
+  font-size:20px;
+  font-weight:700;
+  margin-top:15px;
+}
+
+.checkout-btn{
+  width:100%;
+  margin-top:25px;
+  padding:14px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(90deg,#e91e63,#ff6f9f);
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.checkout-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 15px 30px rgba(233,30,99,.4);
+}
+
+.continue-btn{
+  margin-top:15px;
+  width:100%;
+  padding:12px;
+  border-radius:30px;
+  border:2px solid #e91e63;
+  background:transparent;
+  color:#e91e63;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.continue-btn:hover{
+  background:#e91e63;
+  color:#fff;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+  .checkout-container{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width:500px){
+
+  .cart-box{
+    padding:12px;
+  }
+
+  /* MAIN GRID */
+  .cart-item{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    column-gap:12px;
+    row-gap:4px;
+    padding:14px 0;
+    border-bottom:1px solid #eee;
+    align-items:start;
+  }
+
+  /* IMAGE LEFT */
+  .cart-item img{
+    grid-column:1;
+    grid-row:1 / span 4;
+    width:120px;
+    height:160px;
+    border-radius:14px;
+    object-fit:cover;
+  }
+
+  /* FORCE EVERYTHING TO RIGHT SIDE */
+  .cart-details,
+  .price,
+  .qty-box,
+  .remove{
+    grid-column:2;
+  }
+
+  /* ROW 1 – NAME */
+  .cart-details h4{
+    font-size:15px;
+    font-weight:600;
+    margin:0;
+    line-height:1.2;
+  }
+
+  /* ROW 2 – SIZE / COLOR */
+  .cart-details p{
+    font-size:12px;
+    margin:2px 0 4px;
+    color:#777;
+  }
+
+  /* ROW 3 – PRICE */
+  .price{
+    font-size:15px;
+    font-weight:600;
+    margin:2px 0 2px;
+  }
+}
+@media (max-width:500px){
+
+  .cart-box{
+    padding:12px;
+  }
+
+  .cart-item{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    column-gap:12px;
+    row-gap:6px;
+    padding:14px 0;
+    align-items:start;
+  }
+
+  .cart-item img{
+    grid-column:1;
+    grid-row:1 / span 5;
+    width:120px;
+    height:160px;
+    object-fit:cover;
+    border-radius:14px;
+  }
+
+  .cart-details,
+  .price{
+    grid-column:2;
+  }
+
+  /* ✅ QTY + DELETE SAME ROW */
+  .qty-box{
+    grid-column:2;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:6px 14px;
+    background:#f7f7f7;
+    border-radius:20px;
+    width:fit-content;
+  }
+
+  .remove{
+    display:flex;
+    align-items:center;
+    margin-left:10px;
+    font-size:16px;
+    color:#ff3d3d;
+    cursor:pointer;
+  }
+
+  /* qty ke baad delete ko same line me rakhta hai */
+  .qty-box,
+  .qty-box + .remove{
+    grid-column:2;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="top-header">
+  <div class="container">
+    <div class="left">
+      <span><i class="fa-solid fa-envelope"></i> info@xyz.com </span>
+      <span><i class="fa-solid fa-location-dot"></i> xyz New Delhi </span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-container">
+
+<div class="logo">
+  <a href="index.html">
+    <img src="images/logo.jpeg" alt="Logo">
+  </a>
+</div>
+
+    <!-- MENU -->
+    <ul class="nav-menu">
+      <!-- MOBILE LOGO (HOME SE UPAR) -->
+  <li class="mobile-menu-logo">
+    <a href="index.html">
+      <img src="images/logo.jpeg" alt="Logo">
+    </a>
+  </li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+
+      <li class="dropdown">
+  <a href="javascript:void(0)" class="drop-btn">
+    Services
+    <i class="fa-solid fa-angle-down arrow"></i>
+  </a>
+
+  <ul class="dropdown-menu">
+    <li><a href="dress.html">Western Dress</a></li>
+    <li><a href="Nails.html">Nails</a></li>
+    <li><a href="Hair.html">Hairs</a></li>
+    <li><a href="cosmetics.html">Cosmetics</a></li>
+  </ul>
+</li>
+
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+
+    <!-- RIGHT SIDE -->
+    <div class="nav-right">
+      <div class="nav-icons">
+        <a href="addtocart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+        <a href="wishlist.html"><i class="fa-regular fa-heart"></i></a>
+        <a href="login.html"><i class="fa-regular fa-user"></i></a>
+      </div>
+
+      <div class="hamburger">
+        <i class="fa-solid fa-bars open-icon"></i>
+        <i class="fa-solid fa-xmark close-icon"></i>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<section class="checkout-wrapper">
+
+  <h2 class="checkout-title">
+    <i class="fa-solid fa-cart-shopping"></i> Your Shopping Cart
+  </h2>
+
+  <div class="checkout-container">
+
+    <!-- CART ITEMS -->
+    <div class="cart-box">
+
+      <div class="cart-item" data-price="299">
+        <img src="images/dress3.jpg" alt="">
+        <div class="cart-details">
+          <h4>Best Quality Wearable Tshirt</h4>
+          <p>Size: M | Color: White</p>
+        </div>
+        <div class="price">₹2500</div>
+        <div style="display: flex; align-items:center; justify-content:space-between;">
+        <div class="qty-box">
+          <button onclick="updateQty(this,-1)">-</button>
+          <span class="qty">1</span>
+          <button onclick="updateQty(this,1)">+</button>
+        </div>
+        <i class="fa-solid fa-trash remove"></i>
+      </div>
+</div>
+      <div class="cart-item" data-price="299">
+        <img src="images/3.jpg" alt="">
+        <div class="cart-details">
+          <h4>Trendy jeans</h4>
+          <p>Size: L | Color: Blue</p>
+        </div>
+        <div class="price">₹4000</div>
+        <div style="display: flex; align-items:center; justify-content:space-between;">
+        <div class="qty-box">
+          <button onclick="updateQty(this,-1)">-</button>
+          <span class="qty">2</span>
+          <button onclick="updateQty(this,1)">+</button>
+        </div>
+        <i class="fa-solid fa-trash remove"></i>
+      </div>
+</div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-box">
+      <h3>Order Summary</h3>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="subtotal">₹2799</span>
+      </div>
+
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span>₹99</span>
+      </div>
+
+      <div class="summary-row total">
+        <span>Total</span>
+        <span id="total">₹2898</span>
+      </div>
+
+      <a href="checkout.html" style="text-decoration: none;">
+     <button class="checkout-btn">
+     <i class="fa-solid fa-lock"></i> Secure Checkout
+     </button>
+      </a>
+
+      <a href="index.html" class="continue-link">
+  <button class="continue-btn">
+    ← Continue Shopping
+  </button>
+</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- BRAND -->
+    <div class="footer-box brand">
+      <img src="images/logo1-removebg-preview.png" alt="Logo">
+      <h3>The Wigman Apparels Store</h3>
+      <p>
+        We offer a complete fashion and beauty experience with trendy Western dresses, creative nail art, professional hair styling, and premium cosmetics.</p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-box">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="privacypolicy.html">Privacy-Policy</a></li>
+        <li><a href="returnpolicy.html">Return-Policy</a></li>
+        <li><a href="exchangepolicy.html">Exchange-Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="footer-box">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="dress.html">Western Dress Collection</a></li>
+        <li><a href="Nails.html">Nail Art Collection</a></li>
+        <li><a href="Hair.html">Hair Styling Services</a></li>
+        <li><a href="cosmetics.html">Cosmetics Collection</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-box">
+      <h4>Contact Info</h4>
+      <p><i class="fa-solid fa-location-dot"></i> xyz New Delhi </p>
+      <p><i class="fa-solid fa-phone"></i>   +91-XXXXXXXXXX </p>
+      <p><i class="fa-brands fa-whatsapp"></i>   +91-XXXXXXXXXX </p>
+      <p><i class="fa-brands fa-instagram"></i>The Wigman Apparels Store</p>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+    <p>
+  © 2025 The Wigman Apparels Store. All Rights Reserved.  
+  <span>
+    Design by 
+    <strong>
+      <a href="https://abhishekdm.com" target="_blank" rel="noopener noreferrer">
+        Abhishek Digital Marketing Agency
+      </a>
+    </strong>
+  </span>
+</p>
+  </div>
+</footer>
+
+<!-- ===== FLOATING CONTACT BUTTONS ===== -->
+<div class="floating-contact">
+  <!-- Call -->
+ <a href="tel:+919266594942" class="float-btn call-btn" title="Call Now">
+    <i class="fa-solid fa-phone"></i>
+  </a>
+  <!-- WhatsApp -->
+  <a href="https://wa.me/919266594942" target="_blank" class="float-btn whatsapp-btn" title="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</div>
+
+<script>
+function updateQty(btn,change){
+  let qtyEl = btn.parentElement.querySelector('.qty');
+  let qty = parseInt(qtyEl.innerText);
+  qty = Math.max(1, qty + change);
+  qtyEl.innerText = qty;
+
+  let item = btn.closest('.cart-item');
+  let price = item.dataset.price;
+  item.querySelector('.price').innerText = "₹" + (qty * price);
+
+  updateTotal();
+}
+
+function updateTotal(){
+  let items = document.querySelectorAll('.cart-item');
+  let subtotal = 0;
+  items.forEach(item=>{
+    let qty = item.querySelector('.qty').innerText;
+    let price = item.dataset.price;
+    subtotal += qty * price;
+  });
+
+  document.getElementById('subtotal').innerText = "₹" + subtotal;
+  document.getElementById('total').innerText = "₹" + (subtotal + 99);
+}
+
+updateTotal();
+
+function goShopping(){
+  window.location.href = "index.html";
+}
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

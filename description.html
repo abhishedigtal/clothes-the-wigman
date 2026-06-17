@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE WIGMAN APPARELS STORE | Description</title>
+<link rel="icon" type="image/png" href="images/logo1-removebg-preview.png">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ===== RESET ===== */
+*,
+*::before,
+*::after{
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  overflow-x:hidden;
+}
+
+/* ===== DESKTOP GALLERY FIX ===== */
+.product-gallery{
+  display:grid;
+  grid-template-columns:90px 1fr; /* thumbs | main image */
+  gap:20px;
+  align-items:start;
+}
+
+.thumbs{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.thumbs img{
+  width:80px;
+  height:110px;
+  object-fit:cover;
+  border-radius:12px;
+  cursor:pointer;
+}
+
+.main-image{
+  width:100%;
+  max-height:800px;
+  border-radius:22px;
+  overflow:hidden;
+}
+
+.main-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;   /* DESKTOP me fill look */
+}
+
+/* ===== PRODUCT PAGE ===== */
+.product-page{
+  padding:70px 16px;
+  background:#fff;
+}
+
+.product-wrapper{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:start;
+}
+
+/* ===== LEFT GALLERY ===== */
+.product-gallery{
+  display:grid;
+  grid-template-columns:80px 1fr;
+  gap:20px;
+}
+
+/* THUMBNAILS */
+.thumbs{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.thumbs img{
+  width:100%;
+  height:130px;
+  object-fit:cover;
+  border-radius:12px;
+  cursor:pointer;
+  border:2px solid transparent;
+  transition:.3s;
+}
+
+.thumbs img:hover,
+.thumbs img.active{
+  border-color:#000;
+  transform:scale(1.05);
+}
+
+/* MAIN IMAGE */
+.main-image{
+  width:100%;
+  background:#f5f5f5;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 25px 50px rgba(0,0,0,.25);
+}
+
+.main-image img{
+  width:100%;
+  height:100%;
+  min-height:520px;
+  object-fit:cover;
+  transition:.4s ease;
+}
+
+.main-image:hover img{
+  transform:scale(1.08);
+}
+
+/* ===== RIGHT INFO ===== */
+.product-info h1{
+  font-size:32px;
+  line-height:1.3;
+}
+
+.price{
+  font-size:26px;
+  margin:15px 0;
+}
+
+.short-desc{
+  color:#555;
+  margin-bottom:25px;
+}
+
+/* ===== OPTIONS ===== */
+.option h4{
+  margin-bottom:10px;
+}
+
+.sizes,
+.colors{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.sizes span,
+.colors span{
+  padding:10px 18px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.sizes span.active,
+.colors span.active,
+.sizes span:hover,
+.colors span:hover{
+  background:#e91e63;
+  color:#fff;
+  border-color:#000;
+}
+
+/* ===== BUTTONS ===== */
+.add-cart{
+  width:100%;
+  padding:16px;
+  background:#e91e63;
+  color:#fff;
+  font-size:16px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  margin:15px 0;
+}
+
+.buy-now{
+  width:100%;
+  padding:16px;
+  background:#fff;
+  border:2px solid #000;
+  font-size:16px;
+  border-radius:12px;
+  cursor:pointer;
+}
+
+/* ===== ACCORDION ===== */
+.accordion{
+  margin-top:30px;
+}
+
+.acc-item{
+  border-top:1px solid #ddd;
+  padding:15px 0;
+}
+
+.acc-item h3{
+  display:flex;
+  justify-content:space-between;
+  cursor:pointer;
+}
+
+.acc-item ul,
+.acc-item p{
+  display:none;
+  margin-top:10px;
+  color:#555;
+}
+
+/* ===== TABLET ===== */
+@media(max-width:900px){
+  .product-wrapper{
+    grid-template-columns:1fr;
+  }
+
+  .product-gallery{
+    grid-template-columns:1fr;
+  }
+
+  .thumbs{
+    flex-direction:row;
+    justify-content:center;
+  }
+
+  .thumbs img{
+    width:70px;
+    height:70px;
+  }
+
+  .main-image img{
+    min-height:460px;
+  }
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:600px){
+  .product-page{
+    padding:40px 14px;
+  }
+
+  .product-info h1{
+    font-size:24px;
+  }
+
+  .price{
+    font-size:22px;
+  }
+
+  .main-image img{
+    min-height:380px;
+  }
+
+  .add-cart,
+  .buy-now{
+    font-size:15px;
+    padding:14px;
+  }
+}
+/* ===== MOBILE HARD FIX ===== */
+@media(max-width:600px){
+
+  body{
+    overflow-x:hidden;
+  }
+
+  .product-page{
+    padding:30px 12px 30px;
+  }
+
+  .product-wrapper{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+  }
+
+  /* IMAGE FIX */
+  .product-gallery{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+  }
+
+  .main-image{
+    width:100%;
+    height:auto;
+    aspect-ratio:auto;
+    border-radius:16px;
+  }
+
+  .main-image img{
+    width:100%;
+    height:auto;        /* 🔥 MOST IMPORTANT */
+    min-height:auto;    /* 🔥 REMOVE CUT */
+    object-fit:contain; /* 🔥 IMAGE FULLY VISIBLE */
+  }
+
+  /* THUMBS */
+  .thumbs{
+    flex-direction:row;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:10px;
+  }
+
+  .thumbs img{
+    width:60px;
+    height:60px;
+  }
+
+  /* TEXT SAFE AREA */
+  .product-info{
+    width:100%;
+    overflow:hidden;
+  }
+
+  .product-info h1{
+    font-size:22px;
+    line-height:1.3;
+    word-break:break-word;
+  }
+
+  .price{
+    font-size:20px;
+  }
+
+  /* BUTTONS SAFE */
+  .add-cart,
+  .buy-now{
+    width:100%;
+    padding:14px;
+    font-size:15px;
+  }
+}
+
+@media(max-width:600px){
+  .floating-contact{
+    bottom:20px;
+    right:12px;
+  }
+
+  .float-btn{
+    width:48px;
+    height:48px;
+  }
+}
+
+.main-image img{
+  display:block;
+  max-width:100%;
+  height:auto;
+}
+/* ===== MOBILE FIX (≤600px) ===== */
+@media (max-width:600px){
+
+  .product-gallery{
+    display:flex;
+    flex-direction:column;
+  }
+
+  .main-image{
+    order:1;
+  }
+
+  .main-image img{
+    height:auto;
+    object-fit:contain; /* 🔥 mobile pe cut nahi */
+  }
+
+  .thumbs{
+    order:2;
+    flex-direction:row;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:12px;
+  }
+
+  .thumbs img{
+    width:60px;
+    height:60px;
+  }
+}
+
+/* ===== SIZE & COLOR SCROLL – MOBILE ONLY ===== */
+@media (max-width:600px){
+
+  .sizes,
+  .colors{
+    display:flex;
+    flex-wrap:nowrap;          /* 🔥 ek hi line */
+    overflow-x:auto;           /* 🔥 right side scroll */
+    gap:10px;
+    padding-bottom:6px;
+  }
+
+  .sizes::-webkit-scrollbar,
+  .colors::-webkit-scrollbar{
+    display:none;              /* clean look */
+  }
+
+  .sizes span,
+  .colors span{
+    flex:0 0 auto;             /* wrap band */
+    white-space:nowrap;
+    padding:10px 16px;
+    font-size:14px;
+  }
+}
+
+/* ===== SIZE & COLOR AUTO SCROLL – MOBILE ===== */
+@media (max-width:600px){
+
+  .sizes,
+  .colors{
+    display:flex;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    gap:10px;
+    padding-bottom:6px;
+    scroll-behavior:smooth;
+  }
+
+  .sizes::-webkit-scrollbar,
+  .colors::-webkit-scrollbar{
+    display:none;
+  }
+
+  .sizes span,
+  .colors span{
+    flex:0 0 auto;
+    white-space:nowrap;
+    padding:10px 16px;
+    font-size:14px;
+  }
+}
+
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="top-header">
+  <div class="container">
+    <div class="left">
+      <span><i class="fa-solid fa-envelope"></i> info@xyz.com </span>
+      <span><i class="fa-solid fa-location-dot"></i> xyz New Delhi </span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-container">
+
+<div class="logo">
+  <a href="index.html">
+    <img src="images/logo.jpeg" alt="Logo">
+  </a>
+</div>
+
+    <!-- MENU -->
+    <ul class="nav-menu">
+      <!-- MOBILE LOGO (HOME SE UPAR) -->
+  <li class="mobile-menu-logo">
+    <a href="index.html">
+      <img src="images/logo.jpeg" alt="Logo">
+    </a>
+  </li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+
+      <li class="dropdown">
+  <a href="javascript:void(0)" class="drop-btn">
+    Services
+    <i class="fa-solid fa-angle-down arrow"></i>
+  </a>
+
+  <ul class="dropdown-menu">
+    <li><a href="dress.html">Western Dress</a></li>
+    <li><a href="Nails.html">Nails</a></li>
+    <li><a href="Hair.html">Hairs</a></li>
+    <li><a href="cosmetics.html">Cosmetics</a></li>
+  </ul>
+</li>
+
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+
+    <!-- RIGHT SIDE -->
+    <div class="nav-right">
+      <div class="nav-icons">
+        <a href="addtocart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+        <a href="wishlist.html"><i class="fa-regular fa-heart"></i></a>
+        <a href="login.html"><i class="fa-regular fa-user"></i></a>
+      </div>
+
+      <div class="hamburger">
+        <i class="fa-solid fa-bars open-icon"></i>
+        <i class="fa-solid fa-xmark close-icon"></i>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Description  -->
+<!-- ===== PRODUCT DETAIL SECTION ===== -->
+<section class="product-page">
+  <div class="product-wrapper">
+
+    <!-- LEFT IMAGE GALLERY -->
+    <div class="product-gallery">
+      <div class="thumbs">
+        <img src="images/3.jpg" onclick="changeImage(this)">
+        <img src="images/4.jpg" onclick="changeImage(this)">
+        <img src="images/5.jpg" onclick="changeImage(this)">
+        <img src="images/3.jpg" onclick="changeImage(this)">
+        <img src="images/4.jpg" onclick="changeImage(this)">
+        <img src="images/5.jpg" onclick="changeImage(this)">
+      </div>
+
+      <div class="main-image">
+        <img id="mainProductImage" src="images/5.jpg">
+      </div>
+    </div>
+
+    <!-- RIGHT PRODUCT INFO -->
+    <div class="product-info">
+      <h1>Play The Player Oversized Zipper Polo T-Shirt</h1>
+      <h2 class="price">₹1299</h2>
+      <p class="short-desc">
+        Premium cotton oversized t-shirt with zipper collar and bold back print.
+      </p>
+
+      <!-- SIZE -->
+      <div class="option">
+        <h4>Size</h4>
+        <div class="sizes">
+          <span class="active">S</span>
+          <span>M</span>
+          <span>L</span>
+          <span>XL</span>
+          <span>XXL</span>
+        </div>
+      </div>
+
+      <!-- COLOR -->
+      <div class="option">
+        <h4>Color</h4>
+        <div class="colors">
+          <span class="active">Black</span>
+          <span>Blue</span>
+          <span>Red</span>
+          <span>Orange</span>
+          <span>Green</span>
+        </div>
+      </div>
+<br>
+      <p class="delivery">
+        🚚 Free delivery in 1–2 days on 5K+ pincodes
+      </p>
+<br>
+      <!-- BUTTONS -->
+      <button class="add-cart">ADD TO BAG</button><br>
+  <br><button class="buy-now">BUY NOW</button>
+
+      <!-- ACCORDION -->
+      <div class="accordion">
+        <div class="acc-item">
+          <h3 onclick="toggleAcc(this)">DETAILS <i class="fa fa-angle-down"></i></h3>
+          <ul>
+            <li>100% Cotton</li>
+            <li>Oversized Fit</li>
+            <li>Zipper Collar</li>
+            <li>Back Printed Design</li>
+          </ul>
+        </div>
+
+        <div class="acc-item">
+          <h3 onclick="toggleAcc(this)">DELIVERY <i class="fa fa-angle-down"></i></h3>
+          <p>Delivery within 2–4 working days.</p>
+        </div>
+
+        <div class="acc-item">
+          <h3 onclick="toggleAcc(this)">RETURNS <i class="fa fa-angle-down"></i></h3>
+          <p>Easy 7 days return policy.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== Western dresses GRID ===== -->
+<section class="collections-grid">
+  <div class="collections-header">
+    <h2>Explore Our Collections</h2>
+    <span></span>
+  </div>
+
+  <div class="collections-cards">
+
+  <!-- 1 -->
+  <div class="product-card">
+    <a href="western.html" class="img-box">
+      <img src="images/dress1.jpg">
+      <span class="wishlist"><i class="fa-regular fa-heart"></i></span>
+    </a>
+    <div class="card-info">
+      <div>
+        <h3>Dress</h3>
+        <p>₹1,999</p>
+      </div>
+      <a href="description.html" class="cart"><i class="fa-solid fa-cart-shopping"></i></a>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="product-card">
+    <a href="nails.html" class="img-box">
+      <img src="images/dress2.jpg">
+      <span class="wishlist"><i class="fa-regular fa-heart"></i></span>
+    </a>
+    <div class="card-info">
+      <div>
+        <h3>Dress</h3>
+        <p>₹799</p>
+      </div>
+      <a href="description.html" class="cart"><i class="fa-solid fa-cart-shopping"></i></a>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="product-card">
+    <a href="hair.html" class="img-box">
+      <img src="images/dress3.jpg">
+      <span class="wishlist"><i class="fa-regular fa-heart"></i></span>
+    </a>
+    <div class="card-info">
+      <div>
+        <h3>Dress</h3>
+        <p>₹1,299</p>
+      </div>
+      <a href="description.html" class="cart"><i class="fa-solid fa-cart-shopping"></i></a>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="product-card">
+    <a href="cosmetics.html" class="img-box">
+      <img src="images/dress4.jpg">
+      <span class="wishlist"><i class="fa-regular fa-heart"></i></span>
+    </a>
+    <div class="card-info">
+      <div>
+        <h3>Dress</h3>
+        <p>₹999</p>
+      </div>
+      <a href="description.html" class="cart"><i class="fa-solid fa-cart-shopping"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- Explore More -->
+<div class="collections-explore">
+  <a href="services.html">Explore More</a>
+</div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- BRAND -->
+    <div class="footer-box brand">
+      <img src="images/logo1-removebg-preview.png" alt="Logo">
+      <h3>The Wigman Apparels Store</h3>
+      <p>
+        We offer a complete fashion and beauty experience with trendy Western dresses, creative nail art, professional hair styling, and premium cosmetics.</p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-box">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="privacypolicy.html">Privacy-Policy</a></li>
+        <li><a href="returnpolicy.html">Return-Policy</a></li>
+        <li><a href="exchangepolicy.html">Exchange-Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="footer-box">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="dress.html">Western Dress Collection</a></li>
+        <li><a href="Nails.html">Nail Art Collection</a></li>
+        <li><a href="Hair.html">Hair Styling Services</a></li>
+        <li><a href="cosmetics.html">Cosmetics Collection</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-box">
+      <h4>Contact Info</h4>
+      <p><i class="fa-solid fa-location-dot"></i> xyz New Delhi </p>
+      <p><i class="fa-solid fa-phone"></i>   +91-XXXXXXXXXX </p>
+      <p><i class="fa-brands fa-whatsapp"></i>   +91-XXXXXXXXXX </p>
+      <p><i class="fa-brands fa-instagram"></i>The Wigman Apparels Store</p>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+    <p>
+  © 2025 The Wigman Apparels Store. All Rights Reserved.  
+  <span>
+    Design by 
+    <strong>
+      <a href="https://abhishekdm.com" target="_blank" rel="noopener noreferrer">
+        Abhishek Digital Marketing Agency
+      </a>
+    </strong>
+  </span>
+</p>
+  </div>
+</footer>
+
+<!-- ===== FLOATING CONTACT BUTTONS ===== -->
+<div class="floating-contact">
+  <!-- Call -->
+ <a href="tel:+919266594942" class="float-btn call-btn" title="Call Now">
+    <i class="fa-solid fa-phone"></i>
+  </a>
+  <!-- WhatsApp -->
+  <a href="https://wa.me/919266594942" target="_blank" class="float-btn whatsapp-btn" title="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</div>
+
+<script>
+function autoScrollRow(row, speed = 0.5){
+  let pos = 0;
+
+  setInterval(() => {
+    row.scrollLeft += speed;
+    pos += speed;
+
+    /* end aate hi wapas start */
+    if (row.scrollLeft + row.clientWidth >= row.scrollWidth) {
+      row.scrollLeft = 0;
+      pos = 0;
+    }
+  }, 20);
+}
+
+/* Mobile pe hi auto scroll */
+if (window.innerWidth <= 600) {
+  const sizeRow = document.querySelector('.sizes');
+  const colorRow = document.querySelector('.colors');
+
+  if(sizeRow) autoScrollRow(sizeRow, 0.6);
+  if(colorRow) autoScrollRow(colorRow, 0.6);
+}
+</script>
+
+<script>
+function changeImage(img){
+  document.getElementById("mainProductImage").src = img.src;
+
+  document.querySelectorAll('.thumbs img')
+    .forEach(i => i.classList.remove('active'));
+  img.classList.add('active');
+}
+
+document.querySelectorAll('.sizes span, .colors span').forEach(item=>{
+  item.addEventListener('click',()=>{
+    const parent = item.parentElement;
+    parent.querySelectorAll('span').forEach(s=>s.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+
+function toggleAcc(el){
+  const content = el.nextElementSibling;
+  content.style.display =
+    content.style.display === "block" ? "none" : "block";
+}
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
